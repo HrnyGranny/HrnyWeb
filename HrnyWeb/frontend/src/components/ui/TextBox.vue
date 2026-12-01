@@ -24,6 +24,14 @@ defineProps({
     type: Boolean,
     default: false,
   },
+  multiline: {
+    type: Boolean,
+    default: false,
+  },
+  rows: {
+    type: Number,
+    default: 8,
+  },
 })
 
 const emit = defineEmits(["update:modelValue"])
@@ -35,7 +43,18 @@ const emit = defineEmits(["update:modelValue"])
       {{ label }}
     </span>
 
+    <textarea
+      v-if="multiline"
+      v-bind="$attrs"
+      class="ui-field__input ui-field__input--multiline"
+      :rows="rows"
+      :value="modelValue"
+      :placeholder="placeholder"
+      :disabled="disabled"
+      @input="emit('update:modelValue', $event.target.value)"
+    />
     <input
+      v-else
       v-bind="$attrs"
       class="ui-field__input"
       :type="type"
@@ -109,5 +128,12 @@ const emit = defineEmits(["update:modelValue"])
 .ui-field__input:disabled {
   cursor: not-allowed;
   opacity: 0.6;
+}
+
+.ui-field__input--multiline {
+  min-height: 220px;
+  resize: vertical;
+  font-size: 20px;
+  line-height: 1.4;
 }
 </style>
